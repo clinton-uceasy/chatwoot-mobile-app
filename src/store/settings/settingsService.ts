@@ -39,7 +39,7 @@ export class SettingsService {
   ): Promise<{ allowed_login_methods: string[] }> {
     try {
       const response = await axios.get<{ allowed_login_methods: string[] }>(
-        `${installationUrl}auth/api/v1/capabilities`,
+        `${installationUrl}api/v1/auth/capabilities`,
       );
       return response.data;
     } catch {

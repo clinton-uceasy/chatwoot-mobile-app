@@ -16,7 +16,7 @@ describe('SettingsService.fetchCapabilities', () => {
     const result = await SettingsService.fetchCapabilities('https://example.com/');
     expect(result).toEqual({ allowed_login_methods: ['email', 'saml'] });
     expect(mockedAxios.get).toHaveBeenCalledWith(
-      'https://example.com/auth/api/v1/capabilities',
+      'https://example.com/api/v1/auth/capabilities',
     );
   });
 
