@@ -57,7 +57,7 @@ export const settingsActions = {
           throw new Error(I18n.t('CONFIGURE_URL.ERROR'));
         }
 
-        dispatch(settingsActions.fetchCapabilities({ installationUrl: INSTALLATION_URL }));
+        await dispatch(settingsActions.fetchCapabilities({ installationUrl: INSTALLATION_URL }));
 
         return {
           installationUrl: INSTALLATION_URL,
