@@ -42,7 +42,7 @@ const createSettingsThunk = <TResponse, TPayload>(
 export const settingsActions = {
   setInstallationUrl: createAsyncThunk<InstallationUrls, string>(
     'settings/setInstallationUrl',
-    async (url, { rejectWithValue }) => {
+    async (url, { rejectWithValue, dispatch }) => {
       try {
         if (!checkValidUrl({ url })) {
           throw new Error(I18n.t('CONFIGURE_URL.ERROR'));
@@ -56,6 +56,8 @@ export const settingsActions = {
         if (!isValid) {
           throw new Error(I18n.t('CONFIGURE_URL.ERROR'));
         }
+
+        dispatch(settingsActions.fetchCapabilities({ installationUrl: INSTALLATION_URL }));
 
         return {
           installationUrl: INSTALLATION_URL,
@@ -83,6 +85,11 @@ export const settingsActions = {
   getChatwootVersion: createSettingsThunk<{ version: string }, { installationUrl: string }>(
     'settings/getChatwootVersion',
     ({ installationUrl }) => SettingsService.getChatwootVersion(installationUrl),
+  ),
+
+  fetchCapabilities: createSettingsThunk<{ allowed_login_methods: string[] }, { installationUrl: string }>(
+    'settings/fetchCapabilities',
+    ({ installationUrl }) => SettingsService.fetchCapabilities(installationUrl),
   ),
 
   saveDeviceDetails: createAsyncThunk<{ fcmToken: string }, void>(

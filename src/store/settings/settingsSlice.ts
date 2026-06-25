@@ -18,6 +18,7 @@ interface SettingsState {
   theme: Theme;
   version: string;
   pushToken: string;
+  allowedLoginMethods: string[];
 }
 const initialState: SettingsState = {
   baseUrl: 'app.chatwoot.com',
@@ -41,6 +42,7 @@ const initialState: SettingsState = {
   theme: 'system',
   version: '',
   pushToken: '',
+  allowedLoginMethods: ['email'],
 };
 export const settingsSlice = createSlice({
   name: 'settings',
@@ -65,6 +67,7 @@ export const settingsSlice = createSlice({
         state.installationUrl = action.payload.installationUrl;
         state.baseUrl = action.payload.baseUrl;
         state.webSocketUrl = action.payload.webSocketUrl;
+        state.allowedLoginMethods = ['email'];
         RootNavigation.navigate('Login');
       })
       .addCase(settingsActions.setInstallationUrl.rejected, state => {
@@ -88,6 +91,9 @@ export const settingsSlice = createSlice({
       .addCase(settingsActions.getChatwootVersion.fulfilled, (state, action) => {
         const { version } = action.payload;
         state.version = version;
+      })
+      .addCase(settingsActions.fetchCapabilities.fulfilled, (state, action) => {
+        state.allowedLoginMethods = action.payload.allowed_login_methods;
       })
       .addCase(settingsActions.saveDeviceDetails.fulfilled, (state, action) => {
         if (action?.payload?.fcmToken) {

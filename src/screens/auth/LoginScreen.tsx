@@ -30,6 +30,7 @@ import {
   selectInstallationUrl,
   selectBaseUrl,
   selectLocale,
+  selectAllowedLoginMethods,
 } from '@/store/settings/settingsSelectors';
 import { selectIsLoggingIn } from '@/store/auth/authSelectors';
 import { setLocale } from '@/store/settings/settingsSlice';
@@ -69,6 +70,7 @@ const LoginScreen = () => {
   const installationUrl = useAppSelector(selectInstallationUrl);
   const baseUrl = useAppSelector(selectBaseUrl);
   const activeLocale = useAppSelector(selectLocale);
+  const allowedLoginMethods = useAppSelector(selectAllowedLoginMethods);
 
   useEffect(() => {
     languagesModalSheetRef.current?.dismiss({
@@ -104,9 +106,7 @@ const LoginScreen = () => {
     }
   };
 
-  // TODO: Change this condition based on EE check
-  // Show SSO login button only if installation URL contains app.chatwoot.com
-  const showSsoLogin = installationUrl.includes('app.chatwoot.com');
+  const showSsoLogin = allowedLoginMethods.includes('saml');
 
   const openResetPassword = () => {
     navigation.navigate('ResetPassword' as never);
