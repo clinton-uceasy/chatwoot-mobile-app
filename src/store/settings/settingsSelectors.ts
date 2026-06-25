@@ -43,5 +43,5 @@ export const selectPushToken = createSelector(selectSettings, settings => settin
 
 export const selectAllowedLoginMethods = createSelector(
   selectSettings,
-  settings => settings.allowedLoginMethods,
+  settings => settings.allowedLoginMethods ?? ['email'],
 );
