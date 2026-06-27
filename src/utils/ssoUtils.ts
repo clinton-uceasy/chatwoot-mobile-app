@@ -32,8 +32,12 @@ export class SsoUtils {
       // Construct SSO auth URL with mobile redirect URI parameter
       const authUrl = `${installationUrl}app/login/sso?target=mobile`;
 
-      // Start auth session
-      const result = await WebBrowser.openAuthSessionAsync(authUrl, redirectUri);
+      // Start auth session - preferEphemeralSession avoids shared cookies on iOS
+      // createTask ensures a fresh browser context
+      const result = await WebBrowser.openAuthSessionAsync(authUrl, redirectUri, {
+        createTask: true,
+        preferEphemeralSession: true,
+      });
 
       return result;
     } catch (error) {
