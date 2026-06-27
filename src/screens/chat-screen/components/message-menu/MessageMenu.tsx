@@ -112,6 +112,7 @@ export const MessageMenu = (props: PropsWithChildren<MessageMenuProps>) => {
       <React.Fragment>
         <GestureDetector gesture={longPressGesture}>{children}</GestureDetector>
         <BottomSheetModal
+          backgroundStyle={{ backgroundColor: tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff' }}
           ref={contextMenuSheetRef}
           backdropComponent={renderBackDrop}
           handleIndicatorStyle={tailwind.style(
@@ -147,7 +148,7 @@ export const MessageMenu = (props: PropsWithChildren<MessageMenuProps>) => {
                       )}>
                       <Animated.Text
                         style={tailwind.style(
-                          'text-base text-gray-950 font-inter-420-20 leading-[21px] tracking-[0.16px] capitalize',
+                          'text-base text-gray-950 dark:text-gray-50 font-inter-420-20 leading-[21px] tracking-[0.16px] capitalize',
                         )}>
                         {option.title}
                       </Animated.Text>

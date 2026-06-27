@@ -31,32 +31,32 @@ const ACTION_WIDTH = (SCREEN_WIDTH - 32 - 12 * 3) / 4;
 
 const conversationActionOptions: ConversationActionOptionsType[] = [
   {
-    backgroundActionColor: 'bg-gray-100',
-    backgroundActionPressedColor: 'bg-gray-200',
+    backgroundActionColor: 'bg-gray-100 dark:bg-gray-800',
+    backgroundActionPressedColor: 'bg-gray-200 dark:bg-gray-700',
     borderActionColor: 'bg-gray-700',
-    actionIcon: <OpenIcon stroke={tailwind.color('text-gray-700') as string} />,
+    actionIcon: <OpenIcon stroke={tailwind.color('text-gray-700 dark:text-gray-300') as string} />,
     actionText: 'open',
     actionStatus: 'open',
   },
   {
-    backgroundActionColor: 'bg-amber-100',
-    backgroundActionPressedColor: 'bg-amber-200',
+    backgroundActionColor: 'bg-amber-100 dark:bg-amber-900',
+    backgroundActionPressedColor: 'bg-amber-200 dark:bg-amber-800',
     borderActionColor: 'bg-amber-700',
     actionIcon: <PendingFilledIcon />,
     actionText: 'pending',
     actionStatus: 'pending',
   },
   {
-    backgroundActionColor: 'bg-indigo-100',
-    backgroundActionPressedColor: 'bg-indigo-200',
+    backgroundActionColor: 'bg-indigo-100 dark:bg-indigo-900',
+    backgroundActionPressedColor: 'bg-indigo-200 dark:bg-indigo-800',
     borderActionColor: 'bg-indigo-700',
     actionIcon: <SnoozedFilledIcon />,
     actionText: 'snooze',
     actionStatus: 'snoozed',
   },
   {
-    backgroundActionColor: 'bg-green-100',
-    backgroundActionPressedColor: 'bg-green-200',
+    backgroundActionColor: 'bg-green-100 dark:bg-green-900',
+    backgroundActionPressedColor: 'bg-green-200 dark:bg-green-800',
     borderActionColor: 'bg-green-700',
     actionIcon: <ResolvedFilledIcon />,
     actionText: 'resolve',
@@ -134,7 +134,7 @@ const ConversationActionOption = (props: ConversationActionOptionProps) => {
         <Icon icon={conversationAction.actionIcon} size={32} />
         <Animated.Text
           style={tailwind.style(
-            'text-md font-inter-normal-20 leading-[17px] tracking-[0.32px] text-center pt-5 capitalize text-gray-950 ',
+            'text-md font-inter-normal-20 leading-[17px] tracking-[0.32px] text-center pt-5 capitalize text-gray-950 dark:text-gray-50 ',
           )}>
           {conversationAction.actionText}
         </Animated.Text>

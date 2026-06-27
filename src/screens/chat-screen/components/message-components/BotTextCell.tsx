@@ -92,7 +92,7 @@ export const BotTextCell = (props: BotTextCellProps) => {
           // multiLineShortText ? " absolute bottom-0.5 right-2.5" : "",
         )}>
         <Text
-          style={tailwind.style('text-xs font-inter-420-20 tracking-[0.32px] pr-1 text-gray-700')}>
+          style={tailwind.style('text-xs font-inter-420-20 tracking-[0.32px] pr-1 text-gray-700 dark:text-gray-300')}>
           {unixTimestampToReadableTime(timeStamp)}
         </Text>
         <DeliveryStatus

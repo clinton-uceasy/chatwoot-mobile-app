@@ -4,14 +4,15 @@ import { Alert, BackHandler } from 'react-native';
 import { PersistGate } from 'redux-persist/integration/react';
 import { store, persistor } from './store';
 import { AppNavigator } from '@/navigation';
+import ThemeProvider from '@/components-next/theme/ThemeProvider';
 
 import i18n from '@/i18n';
 
 const Chatwoot = () => {
   useEffect(() => {
-    BackHandler.addEventListener('hardwareBackPress', handleBackButtonClick);
+    const subscription = BackHandler.addEventListener('hardwareBackPress', handleBackButtonClick);
     return () => {
-      BackHandler.removeEventListener('hardwareBackPress', handleBackButtonClick);
+      subscription.remove();
     };
   }, []);
   const handleBackButtonClick = () => {
@@ -34,7 +35,9 @@ const Chatwoot = () => {
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
-        <AppNavigator />
+        <ThemeProvider>
+          <AppNavigator />
+        </ThemeProvider>
       </PersistGate>
     </Provider>
   );

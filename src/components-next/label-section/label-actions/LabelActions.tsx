@@ -88,7 +88,7 @@ export const LabelActions = (props: LabelActionsProps) => {
       <Animated.View style={tailwind.style('pl-4')}>
         <Animated.Text
           style={tailwind.style(
-            'text-sm font-inter-medium-24 leading-[16px] tracking-[0.32px] text-gray-700',
+            'text-sm font-inter-medium-24 leading-[16px] tracking-[0.32px] text-gray-700 dark:text-gray-300',
           )}>
           Labels
         </Animated.Text>
@@ -102,7 +102,7 @@ export const LabelActions = (props: LabelActionsProps) => {
           style={({ pressed }) => [
             styles.labelShadow,
             tailwind.style(
-              'flex flex-row items-center bg-white px-3 py-[7px] rounded-lg mr-2 mt-3',
+              'flex flex-row items-center bg-white dark:bg-gray-950 px-3 py-[7px] rounded-lg mr-2 mt-3',
               pressed ? 'bg-blue-100' : '',
             ),
           ]}>
@@ -116,6 +116,7 @@ export const LabelActions = (props: LabelActionsProps) => {
         </Pressable>
       </Animated.View>
       <BottomSheetModal
+          backgroundStyle={{ backgroundColor: tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff' }}
         ref={addLabelSheetRef}
         backdropComponent={backdropComponent}
         handleIndicatorStyle={tailwind.style('overflow-hidden bg-blackA-A6 w-8 h-1 rounded-[11px]')}
@@ -161,7 +162,6 @@ const styles = StyleSheet.create({
       },
       android: {
         elevation: 4,
-        backgroundColor: 'white',
       },
     }) || {}, // Add fallback empty object
 });

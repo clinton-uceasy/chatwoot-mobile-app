@@ -35,7 +35,7 @@ const DropdownMenuItem = DropdownMenu.create<React.ComponentProps<typeof Dropdow
       <View style={tailwind.style('flex flex-row items-center')}>
         <DropdownMenu.ItemTitle
           style={tailwind.style(
-            'text-base text-gray-950 font-inter-420-20 leading-[21px] tracking-[0.16px] capitalize',
+            'text-base text-gray-950 dark:text-gray-50 font-inter-420-20 leading-[21px] tracking-[0.16px] capitalize',
           )}>
           {props.children}
         </DropdownMenu.ItemTitle>
@@ -112,6 +112,7 @@ export const ChatDropdownMenu = (props: PropsWithChildren<ChatDropdownMenuProps>
           {children}
         </Pressable>
         <BottomSheetModal
+          backgroundStyle={{ backgroundColor: tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff' }}
           ref={contextMenuSheetRef}
           backdropComponent={renderBackDrop}
           handleIndicatorStyle={tailwind.style(
@@ -149,7 +150,7 @@ export const ChatDropdownMenu = (props: PropsWithChildren<ChatDropdownMenuProps>
                       )}>
                       <Animated.Text
                         style={tailwind.style(
-                          'text-base text-gray-950 font-inter-420-20 leading-[21px] tracking-[0.16px] capitalize',
+                          'text-base text-gray-950 dark:text-gray-50 font-inter-420-20 leading-[21px] tracking-[0.16px] capitalize',
                         )}>
                         {option.title}
                       </Animated.Text>

@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 import { BottomTabBarProps, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
+import { tailwind } from '@/theme';
 import { authActions } from '@/store/auth/authActions';
 import * as Sentry from '@sentry/react-native';
 
@@ -181,7 +182,7 @@ export const AppTabs = () => {
 
   if (isLoggedIn) {
     return (
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Navigator screenOptions={{ headerShown: false, contentStyle: { backgroundColor: tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff' } }}>
         <Stack.Screen name="Tab" component={Tabs} />
         <Stack.Screen
           options={{ animation: 'slide_from_right' }}

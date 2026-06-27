@@ -38,6 +38,7 @@ export const ToneSelectionSheet = forwardRef<BottomSheetModal, ToneSelectionShee
 
     return (
       <BottomSheetModal
+          backgroundStyle={{ backgroundColor: tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff' }}
         ref={ref}
         backdropComponent={BottomSheetBackdrop}
         handleIndicatorStyle={tailwind.style('overflow-hidden bg-blackA-A6 w-8 h-1 rounded-[11px]')}
@@ -49,7 +50,7 @@ export const ToneSelectionSheet = forwardRef<BottomSheetModal, ToneSelectionShee
           <Animated.View style={tailwind.style('items-center pt-1 pb-4')}>
             <Text
               style={tailwind.style(
-                'text-[15px] font-inter-580-24 leading-[17px] tracking-[0.3px] text-gray-700 text-center',
+                'text-[15px] font-inter-580-24 leading-[17px] tracking-[0.3px] text-gray-700 dark:text-gray-300 text-center',
               )}>
               {i18n.t('COPILOT.SELECT_TONE')}
             </Text>
@@ -63,7 +64,7 @@ export const ToneSelectionSheet = forwardRef<BottomSheetModal, ToneSelectionShee
               )}>
               <Text
                 style={tailwind.style(
-                  'text-base font-inter-normal-20 leading-[22px] tracking-[0.16px] text-gray-950',
+                  'text-base font-inter-normal-20 leading-[22px] tracking-[0.16px] text-gray-950 dark:text-gray-50',
                 )}>
                 {i18n.t(option.labelKey)}
               </Text>

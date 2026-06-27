@@ -37,7 +37,7 @@ const AvatarStatus = ({
     <View
       style={[
         tailwind.style(
-          'absolute border-[1.5px] border-white bg-white rounded-full bottom-[2px] right-[2px]',
+          'absolute border-[1.5px] border-white bg-white dark:bg-gray-950 rounded-full bottom-[2px] right-[2px]',
         ),
         { borderColor: tailwind.color(parentsBackground) },
       ]}>
@@ -92,7 +92,7 @@ export const UserAvatar: React.FC<Partial<UserAvatarProps>> = props => {
   return (
     <View
       style={[
-        tailwind.style('relative items-center justify-center bg-gray-100 rounded-full h-24 w-24'),
+        tailwind.style('relative items-center justify-center bg-gray-100 dark:bg-gray-800 rounded-full h-24 w-24'),
         styleAdapter(style),
       ]}
       {...boxProps}>
@@ -101,7 +101,7 @@ export const UserAvatar: React.FC<Partial<UserAvatarProps>> = props => {
       ) : name ? (
         <Text
           style={[
-            tailwind.style('text-center uppercase text-gray-800 font-inter-medium-24 text-3xl'),
+            tailwind.style('text-center uppercase text-gray-800 dark:text-gray-200 font-inter-medium-24 text-3xl'),
           ]}
           adjustsFontSizeToFit
           allowFontScaling={false}>

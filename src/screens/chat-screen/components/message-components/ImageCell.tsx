@@ -64,7 +64,7 @@ export const ImageCell = (props: ImageCellProps) => {
               tailwind.style(
                 'relative pl-3 pr-2.5 py-2 rounded-2xl overflow-hidden',
                 isIncoming ? 'bg-blue-700' : '',
-                isOutgoing ? 'bg-gray-100' : '',
+                isOutgoing ? 'bg-gray-100 dark:bg-gray-800' : '',
                 isPrivate ? ' bg-amber-100' : '',
                 shouldRenderAvatar
                   ? isOutgoing

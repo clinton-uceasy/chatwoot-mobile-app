@@ -69,7 +69,7 @@ export const Instagram: Story = {
               <ChatWindowProvider conversationId={29}>
                 <ScrollView contentContainerStyle={tailwind.style('flex')}>
                   <PlatformSpecificKeyboardWrapperComponent
-                    style={tailwind.style('flex-1 bg-white')}
+                    style={tailwind.style('flex-1 bg-white dark:bg-gray-950')}
                     interpolator="linear">
                     <MessagesList
                       messages={ALL_MESSAGES_MOCKDATA}

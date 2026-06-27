@@ -227,7 +227,7 @@ const ContactDetailsScreen = (props: ContactDetailsScreenProps) => {
     <BottomSheetModalProvider>
       <View
         style={tailwind.style(
-          `flex-1 bg-white pt-6 ${Platform.OS === 'android' ? 'pt-12' : 'pt-6'}`,
+          `flex-1 bg-white dark:bg-gray-950 pt-6 ${Platform.OS === 'android' ? 'pt-12' : 'pt-6'}`,
         )}>
         <ContactDetailsScreenHeader
           name={name || contactName || ''}

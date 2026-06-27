@@ -58,10 +58,11 @@ import { authActions } from '@/store/auth/authActions';
 import {
   selectLocale,
   selectIsChatwootCloud,
+  selectTheme,
   selectPushToken,
 } from '@/store/settings/settingsSelectors';
 import { settingsActions } from '@/store/settings/settingsActions';
-import { setLocale } from '@/store/settings/settingsSlice';
+import { setLocale, setTheme } from '@/store/settings/settingsSlice';
 
 import AnalyticsHelper from '@/utils/analyticsUtils';
 import { PROFILE_EVENTS } from '@/constants/analyticsEvents';
@@ -135,6 +136,7 @@ const SettingsScreen = () => {
   const enableAccountSwitch = accounts.length > 1;
 
   const activeLocale = useSelector(selectLocale);
+  const currentTheme = useAppSelector(selectTheme);
   const {
     userAvailabilityStatusSheetRef,
     languagesModalSheetRef,
@@ -242,6 +244,17 @@ const SettingsScreen = () => {
       onPressListItem: () => languagesModalSheetRef.current?.present(),
     },
     {
+      hasChevron: false,
+      title: 'Appearance',
+      icon: <TranslateIcon />,
+      subtitle: currentTheme.charAt(0).toUpperCase() + currentTheme.slice(1),
+      subtitleType: 'light',
+      onPressListItem: () => {
+        const next = currentTheme === 'system' ? 'light' : currentTheme === 'light' ? 'dark' : 'system';
+        dispatch(setTheme(next));
+      },
+    },
+    {
       hasChevron: enableAccountSwitch,
       title: i18n.t('SETTINGS.SWITCH_ACCOUNT'),
       icon: <SwitchIcon />,
@@ -275,10 +288,10 @@ const SettingsScreen = () => {
   ];
 
   return (
-    <SafeAreaView style={tailwind.style('flex-1 bg-white font-inter-normal-20')}>
+    <SafeAreaView style={tailwind.style('flex-1 bg-white dark:bg-gray-950 font-inter-normal-20')}>
       <StatusBar
         translucent
-        backgroundColor={tailwind.color('bg-white')}
+        backgroundColor={tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff'}
         barStyle={'dark-content'}
       />
       <SettingsHeader />
@@ -294,12 +307,12 @@ const SettingsScreen = () => {
               )}></Animated.View>
           </Animated.View>
           <Animated.View style={tailwind.style('flex flex-col items-center gap-1')}>
-            <Animated.Text style={tailwind.style('text-[22px] font-inter-580-24 text-gray-950')}>
+            <Animated.Text style={tailwind.style('text-[22px] font-inter-580-24 text-gray-950 dark:text-gray-50')}>
               {name}
             </Animated.Text>
             <Animated.Text
               style={tailwind.style(
-                'text-[15px] font-inter-420-20 leading-[17.25px] text-gray-900',
+                'text-[15px] font-inter-420-20 leading-[17.25px] text-gray-900 dark:text-gray-100',
               )}>
               {email}
             </Animated.Text>
@@ -322,12 +335,13 @@ const SettingsScreen = () => {
         <Pressable
           style={tailwind.style('p-4 items-center')}
           onLongPress={() => debugActionsSheetRef.current?.present()}>
-          <Text style={tailwind.style('text-sm text-gray-700 ')}>
+          <Text style={tailwind.style('text-sm text-gray-700 dark:text-gray-300 ')}>
             {`${chatwootInstance} ${appVersionDetails}`}
           </Text>
         </Pressable>
       </Animated.ScrollView>
       <BottomSheetModal
+          backgroundStyle={{ backgroundColor: tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff' }}
         ref={userAvailabilityStatusSheetRef}
         backdropComponent={BottomSheetBackdrop}
         handleIndicatorStyle={tailwind.style('overflow-hidden bg-blackA-A6 w-8 h-1 rounded-[11px]')}
@@ -347,6 +361,7 @@ const SettingsScreen = () => {
         </BottomSheetWrapper>
       </BottomSheetModal>
       <BottomSheetModal
+          backgroundStyle={{ backgroundColor: tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff' }}
         ref={languagesModalSheetRef}
         backdropComponent={BottomSheetBackdrop}
         handleIndicatorStyle={tailwind.style('overflow-hidden bg-blackA-A6 w-8 h-1 rounded-[11px]')}
@@ -363,6 +378,7 @@ const SettingsScreen = () => {
         </BottomSheetScrollView>
       </BottomSheetModal>
       <BottomSheetModal
+          backgroundStyle={{ backgroundColor: tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff' }}
         ref={notificationPreferencesSheetRef}
         backdropComponent={BottomSheetBackdrop}
         handleIndicatorStyle={tailwind.style('overflow-hidden bg-blackA-A6 w-8 h-1 rounded-[11px]')}
@@ -379,6 +395,7 @@ const SettingsScreen = () => {
         </BottomSheetWrapper>
       </BottomSheetModal>
       <BottomSheetModal
+          backgroundStyle={{ backgroundColor: tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff' }}
         ref={switchAccountSheetRef}
         backdropComponent={BottomSheetBackdrop}
         handleIndicatorStyle={tailwind.style('overflow-hidden bg-blackA-A6 w-8 h-1 rounded-[11px]')}
@@ -399,6 +416,7 @@ const SettingsScreen = () => {
         </BottomSheetWrapper>
       </BottomSheetModal>
       <BottomSheetModal
+          backgroundStyle={{ backgroundColor: tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff' }}
         ref={debugActionsSheetRef}
         backdropComponent={BottomSheetBackdrop}
         handleIndicatorStyle={tailwind.style('overflow-hidden bg-blackA-A6 w-8 h-1 rounded-[11px]')}

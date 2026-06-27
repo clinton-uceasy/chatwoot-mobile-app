@@ -27,7 +27,7 @@ export function SearchHeader({
     <>
       <StatusBar
         translucent
-        backgroundColor={tailwind.color('bg-white')}
+        backgroundColor={tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff'}
         barStyle={'dark-content'}
       />
       <Animated.View style={tailwind.style('pt-2 pb-[12px] border-b border-b-blackA-A3')}>

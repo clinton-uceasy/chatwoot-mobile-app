@@ -62,7 +62,7 @@ export const SearchResultMessageItem = ({
           tailwind.style(
             'px-4 py-3',
             !isLast && 'border-b border-b-blackA-A3',
-            pressed ? 'bg-gray-50' : '',
+            pressed ? 'bg-gray-50 dark:bg-gray-900' : '',
           ),
         ]}
         {...handlers}>
@@ -72,12 +72,12 @@ export const SearchResultMessageItem = ({
               <ConversationId id={conversationId} />
               {inboxName && (
                 <>
-                  <Animated.View style={tailwind.style('w-px h-3 bg-gray-300')} />
+                  <Animated.View style={tailwind.style('w-px h-3 bg-gray-300 dark:bg-gray-600')} />
                   <Animated.View style={tailwind.style('flex-row items-center gap-1.5')}>
                     {inbox && channelType && (
                       <Animated.View
                         style={tailwind.style(
-                          'h-4 w-4 rounded-full bg-gray-100 items-center justify-center',
+                          'h-4 w-4 rounded-full bg-gray-100 dark:bg-gray-800 items-center justify-center',
                         )}>
                         <Icon
                           icon={getChannelIcon(channelType, medium, additionalType)}
@@ -88,7 +88,7 @@ export const SearchResultMessageItem = ({
                     <Animated.Text
                       numberOfLines={1}
                       style={tailwind.style(
-                        'text-sm font-inter-420-20 leading-[17px] text-gray-950 flex-shrink',
+                        'text-sm font-inter-420-20 leading-[17px] text-gray-950 dark:text-gray-50 flex-shrink',
                       )}>
                       {inboxName}
                     </Animated.Text>
@@ -97,7 +97,7 @@ export const SearchResultMessageItem = ({
               )}
               {message.private && (
                 <>
-                  <Animated.View style={tailwind.style('w-px h-3 bg-gray-300')} />
+                  <Animated.View style={tailwind.style('w-px h-3 bg-gray-300 dark:bg-gray-600')} />
                   <Animated.View style={tailwind.style('flex-row items-center gap-1.5')}>
                     <Icon icon={<LockIcon fill={tailwind.color('text-amber-700')} />} size={14} />
                     <Animated.Text
@@ -117,13 +117,13 @@ export const SearchResultMessageItem = ({
             <Animated.View style={tailwind.style('mt-1')}>
               <Animated.Text numberOfLines={2}>
                 <Animated.Text
-                  style={tailwind.style('text-sm font-inter-420-20 leading-[17px] text-gray-600')}>
+                  style={tailwind.style('text-sm font-inter-420-20 leading-[17px] text-gray-600 dark:text-gray-400')}>
                   {senderName} wrote:{' '}
                 </Animated.Text>
                 <HighlightedText
                   text={messageContent}
                   searchQuery={searchQuery}
-                  style={tailwind.style('text-sm font-inter-420-20 leading-[17px] text-gray-800')}
+                  style={tailwind.style('text-sm font-inter-420-20 leading-[17px] text-gray-800 dark:text-gray-200')}
                 />
               </Animated.Text>
             </Animated.View>

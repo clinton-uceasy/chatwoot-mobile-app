@@ -156,6 +156,7 @@ export const DeliveryStatus = (props: DeliveryStatusProps) => {
       <Pressable onPress={() => deliveryStatusSheetRef.current?.present()}>
         <Icon icon={<WarningIcon stroke={tailwind.color('text-whiteA-A11')} />} size={14} />
         <BottomSheetModal
+          backgroundStyle={{ backgroundColor: tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff' }}
           ref={deliveryStatusSheetRef}
           backdropComponent={BottomSheetBackdrop}
           handleIndicatorStyle={tailwind.style(

@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { BottomSheetModal, useBottomSheetSpringConfigs } from '@gorhom/bottom-sheet';
-import tailwind from 'twrnc';
+import { tailwind } from '@/theme';
 import { BottomSheetBackdrop } from '@/components-next';
 import { useAppDispatch, useAppSelector } from '@/hooks';
 import {
@@ -52,6 +52,7 @@ const ActionBottomSheet = () => {
 
   return (
     <BottomSheetModal
+          backgroundStyle={{ backgroundColor: tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff' }}
       ref={actionsModalSheetRef}
       backdropComponent={BottomSheetBackdrop}
       handleIndicatorStyle={tailwind.style('overflow-hidden w-8 h-1 rounded-[11px]')}

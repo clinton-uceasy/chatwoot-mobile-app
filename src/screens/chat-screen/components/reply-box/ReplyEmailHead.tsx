@@ -26,7 +26,7 @@ export const ReplyEmailHead = (props: EmailMetaProps) => {
           <Animated.View style={tailwind.style('flex flex-row items-center gap-1 ')}>
             <Text
               style={tailwind.style(
-                'text-md text-gray-950 font-inter-normal-20 tracking-[0.16px] min-w-[30px]',
+                'text-md text-gray-950 dark:text-gray-50 font-inter-normal-20 tracking-[0.16px] min-w-[30px]',
               )}>
               {i18n.t('CONVERSATION.EMAIL_HEAD.TO')}
             </Text>
@@ -46,7 +46,7 @@ export const ReplyEmailHead = (props: EmailMetaProps) => {
         )}>
         <Text
           style={tailwind.style(
-            'text-md text-gray-950 font-inter-normal-20 tracking-[0.16px] min-w-[30px]',
+            'text-md text-gray-950 dark:text-gray-50 font-inter-normal-20 tracking-[0.16px] min-w-[30px]',
           )}>
           {i18n.t('CONVERSATION.EMAIL_HEAD.CC')}
         </Text>
@@ -70,7 +70,7 @@ export const ReplyEmailHead = (props: EmailMetaProps) => {
           )}>
           <Text
             style={tailwind.style(
-              'text-md text-gray-950 font-inter-normal-20 tracking-[0.16px] min-w-[30px]',
+              'text-md text-gray-950 dark:text-gray-50 font-inter-normal-20 tracking-[0.16px] min-w-[30px]',
             )}>
             {i18n.t('CONVERSATION.EMAIL_HEAD.BCC')}
           </Text>
