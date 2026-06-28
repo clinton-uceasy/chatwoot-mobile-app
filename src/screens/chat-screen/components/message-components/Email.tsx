@@ -54,7 +54,7 @@ export const Email = (props: EmailProps) => {
     <Animated.View
       style={[
         tailwind.style(
-          'relative pl-3 pr-2.5 py-2 rounded-2xl overflow-hidden bg-gray-100',
+          'relative pl-3 pr-2.5 py-2 rounded-2xl overflow-hidden bg-gray-100 dark:bg-gray-800',
           `max-w-[${WIDTH}px]`,
           isMessageFailed ? 'bg-ruby-700' : '',
           isAvatarRendered
@@ -67,7 +67,7 @@ export const Email = (props: EmailProps) => {
         ),
       ]}>
       {contentAttributes && <EmailMeta {...{ contentAttributes, sender }} />}
-      <Animated.View style={[tailwind.style('flex bg-white rounded-2xl w-full')]}>
+      <Animated.View style={[tailwind.style('flex bg-white dark:bg-gray-950 rounded-2xl w-full')]}>
         <Animated.View style={tailwind.style('px-4 py-2 w-full')}>
           <AutoHeightWebView
             style={{ width: '100%', minHeight: 1, minWidth: '100%' }}
@@ -92,7 +92,7 @@ export const Email = (props: EmailProps) => {
         style={tailwind.style('h-[21px] pt-[6px] pb-0.5 flex flex-row items-center justify-end')}>
         <Text
           style={tailwind.style(
-            'text-xs font-inter-420-20 tracking-[0.32px] pr-1 text-gray-700',
+            'text-xs font-inter-420-20 tracking-[0.32px] pr-1 text-gray-700 dark:text-gray-300',
             isMessageFailed ? 'text-whiteA-A11' : '',
           )}>
           {unixTimestampToReadableTime(timeStamp)}

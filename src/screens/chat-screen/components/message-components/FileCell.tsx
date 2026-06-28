@@ -76,7 +76,7 @@ export const FilePreview = (props: FilePreviewProps) => {
             size={24}
             icon={
               <FileIcon
-                fill={isIncoming ? tailwind.color('bg-white') : tailwind.color('text-blue-800')}
+                fill={isIncoming ? tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff' : tailwind.color('text-blue-800')}
               />
             }
           />
@@ -170,7 +170,7 @@ export const FileCell = (props: FileCellProps) => {
               tailwind.style(
                 'flex flex-row items-center relative max-w-[300px] pl-3 pr-2.5 py-2 rounded-2xl overflow-hidden',
                 isIncoming ? 'bg-blue-700' : '',
-                isOutgoing ? 'bg-gray-100' : '',
+                isOutgoing ? 'bg-gray-100 dark:bg-gray-800' : '',
                 shouldRenderAvatar
                   ? isOutgoing
                     ? 'rounded-br-none'
@@ -187,7 +187,7 @@ export const FileCell = (props: FileCellProps) => {
                 style={tailwind.style(
                   'text-xs font-inter-420-20 tracking-[0.32px] leading-[14px] pr-1',
                   isIncoming ? 'text-whiteA-A11' : '',
-                  isOutgoing ? 'text-gray-700' : '',
+                  isOutgoing ? 'text-gray-700 dark:text-gray-300' : '',
                 )}>
                 {unixTimestampToReadableTime(timeStamp)}
               </Animated.Text>

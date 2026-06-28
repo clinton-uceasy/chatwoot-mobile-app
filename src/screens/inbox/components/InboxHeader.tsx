@@ -41,7 +41,7 @@ export const InboxHeader = (props: InboxHeaderProps) => {
         <Animated.View style={tailwind.style('flex-1')}>
           <Animated.Text
             style={tailwind.style(
-              'text-[17px] text-center leading-[17px] tracking-[0.32px] font-inter-medium-24 text-gray-950',
+              'text-[17px] text-center leading-[17px] tracking-[0.32px] font-inter-medium-24 text-gray-950 dark:text-gray-50',
             )}>
             {i18n.t('NOTIFICATION.INBOX')}
           </Animated.Text>
@@ -53,6 +53,7 @@ export const InboxHeader = (props: InboxHeaderProps) => {
         </Animated.View>
       </Animated.View>
       <BottomSheetModal
+          backgroundStyle={{ backgroundColor: tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff' }}
         ref={inboxFiltersSheetRef}
         backdropComponent={BottomSheetBackdrop}
         handleIndicatorStyle={tailwind.style('overflow-hidden bg-blackA-A6 w-8 h-1 rounded-[11px]')}

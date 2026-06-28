@@ -22,7 +22,7 @@ export const MentionUser = (props: MentionUserProps) => {
         <Animated.Text
           style={[
             tailwind.style(
-              'text-base text-gray-950 font-inter-420-20 leading-[21px] tracking-[0.16px]',
+              'text-base text-gray-950 dark:text-gray-50 font-inter-420-20 leading-[21px] tracking-[0.16px]',
             ),
           ]}>
           {agent.name}

@@ -17,7 +17,7 @@ import { Animated } from 'react-native';
 import { getGroupedMessages, isAnEmailChannel } from '@/utils';
 import { MessagesList } from './MessagesList';
 import { useScrollToMessage } from './useScrollToMessage';
-import tailwind from 'twrnc';
+import { tailwind } from '@/theme';
 import { conversationParticipantActions } from '@/store/conversation-participant/conversationParticipantActions';
 import { MESSAGE_TYPES, SCREENS } from '@/constants';
 import { Message } from '@/types';
@@ -286,7 +286,7 @@ export const MessagesListContainer = () => {
   // (prevents list from rendering at wrong position)
   if (messageId && messagesWithGrouping.length === 0 && isLoadingMessages) {
     return (
-      <View style={tailwind.style('flex-1 bg-white justify-center items-center')}>
+      <View style={tailwind.style('flex-1 bg-white dark:bg-gray-950 justify-center items-center')}>
         <ActivityIndicator />
       </View>
     );
@@ -294,9 +294,9 @@ export const MessagesListContainer = () => {
 
   return (
     <PlatformSpecificKeyboardWrapperComponent
-      style={tailwind.style('flex-1 bg-white')}
+      style={tailwind.style('flex-1 bg-white dark:bg-gray-950')}
       interpolator="linear">
-      <View style={[tailwind.style('flex-1'), !isListVisible && messageId ? { opacity: 0 } : {}]}>
+      <View style={[tailwind.style('flex-1 bg-white dark:bg-gray-950'), !isListVisible && messageId ? { opacity: 0 } : {}]}>
         <MessagesList
           // Key forces remount when messageId changes, ensuring correct scroll position
           key={messageId ? `search-${messageId}` : 'normal-chat'}
@@ -318,7 +318,7 @@ export const MessagesListContainer = () => {
       {!isListVisible && messageId && (
         <View
           pointerEvents="none"
-          style={tailwind.style('flex-1 bg-white justify-center items-center absolute inset-0')}>
+          style={tailwind.style('flex-1 bg-white dark:bg-gray-950 justify-center items-center absolute inset-0')}>
           <ActivityIndicator />
         </View>
       )}

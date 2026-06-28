@@ -23,7 +23,7 @@ export default {
     Story => (
       <BottomSheetModalProvider>
         <RefsProvider>
-          <View style={tailwind.style('flex-1 bg-white p-4')}>
+          <View style={tailwind.style('flex-1 bg-white dark:bg-gray-950 p-4')}>
             <Story />
           </View>
         </RefsProvider>
@@ -50,6 +50,7 @@ export const LanguageSelectorSheet = () => {
       <Button text="Select Language" handlePress={handleOpenPress} />
 
       <BottomSheetModal
+          backgroundStyle={{ backgroundColor: tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff' }}
         ref={languagesModalSheetRef}
         backdropComponent={props => <BottomSheetBackdrop {...props} />}
         handleIndicatorStyle={tailwind.style('overflow-hidden bg-blackA-A6 w-8 h-1 rounded-[11px]')}

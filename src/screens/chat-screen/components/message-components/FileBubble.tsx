@@ -93,7 +93,7 @@ export const FileBubblePreview = (props: FilePreviewProps) => {
               <FileIcon
                 fill={
                   variant === MESSAGE_VARIANTS.USER
-                    ? tailwind.color('bg-white')
+                    ? tailwind.getColorScheme() === 'dark' ? '#0a0a0a' : '#ffffff'
                     : tailwind.color('text-blue-800')
                 }
               />
@@ -115,7 +115,7 @@ export const FileBubblePreview = (props: FilePreviewProps) => {
                 variant === MESSAGE_VARIANTS.USER
                   ? 'text-white'
                   : variant === MESSAGE_VARIANTS.AGENT
-                    ? 'text-gray-700'
+                    ? 'text-gray-700 dark:text-gray-300'
                     : '',
               ),
               style.androidTextOnlyStyle,

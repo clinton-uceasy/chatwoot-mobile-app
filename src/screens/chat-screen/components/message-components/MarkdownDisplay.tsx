@@ -22,7 +22,7 @@ export const MarkdownDisplay = (props: MarkdownDisplayProps) => {
 
   const textStyle = tailwind.style(
     isIncoming ? 'text-white' : '',
-    isOutgoing || isBotText ? 'text-gray-950' : '',
+    isOutgoing || isBotText ? 'text-gray-950 dark:text-gray-50' : '',
     isPrivate ? 'text-amber-950 font-inter-medium-24' : '',
     isMessageFailed ? 'text-white' : '',
   );

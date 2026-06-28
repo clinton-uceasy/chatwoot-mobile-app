@@ -70,21 +70,21 @@ type MessageWrapperProps = {
 };
 
 const variantTextMap = {
-  [MESSAGE_VARIANTS.AGENT]: 'text-gray-700',
+  [MESSAGE_VARIANTS.AGENT]: 'text-gray-700 dark:text-gray-300',
   [MESSAGE_VARIANTS.USER]: 'text-white',
-  [MESSAGE_VARIANTS.BOT]: 'text-gray-700',
-  [MESSAGE_VARIANTS.TEMPLATE]: 'text-gray-700',
+  [MESSAGE_VARIANTS.BOT]: 'text-gray-700 dark:text-gray-300',
+  [MESSAGE_VARIANTS.TEMPLATE]: 'text-gray-700 dark:text-gray-300',
   [MESSAGE_VARIANTS.ERROR]: 'text-white',
 };
 
 const variantBaseMap = {
-  [MESSAGE_VARIANTS.AGENT]: 'bg-gray-100',
+  [MESSAGE_VARIANTS.AGENT]: 'bg-gray-100 dark:bg-gray-800',
   [MESSAGE_VARIANTS.PRIVATE]: 'bg-amber-100',
   [MESSAGE_VARIANTS.USER]: 'bg-blue-700',
   [MESSAGE_VARIANTS.BOT]: 'bg-blue-100',
   [MESSAGE_VARIANTS.TEMPLATE]: 'bg-blue-100',
   [MESSAGE_VARIANTS.ERROR]: 'bg-ruby-700',
-  [MESSAGE_VARIANTS.EMAIL]: 'bg-gray-100',
+  [MESSAGE_VARIANTS.EMAIL]: 'bg-gray-100 dark:bg-gray-800',
   [MESSAGE_VARIANTS.UNSUPPORTED]: 'bg-amber-100 border border-dashed border-amber-700',
 };
 
@@ -179,7 +179,7 @@ const MessageWrapper = ({
             {isTargetMessage && (
               <Animated.View
                 style={[
-                  tailwind.style('absolute inset-0 bg-white rounded-2xl'),
+                  tailwind.style('absolute inset-0 bg-white dark:bg-gray-950 rounded-2xl'),
                   highlightStyle,
                 ]}
                 pointerEvents="none"

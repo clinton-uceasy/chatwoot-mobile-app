@@ -36,13 +36,14 @@ type TabBarIconsProps = {
 };
 
 const TabBarIcons = ({ focused, route }: TabBarIconsProps) => {
+  const iconColor = tailwind.getColorScheme() === 'dark' ? '#fafafa' : '#171717';
   switch (route.name) {
     case 'Conversations':
-      return focused ? <ConversationIconFilled /> : <ConversationIconOutline />;
+      return focused ? <ConversationIconFilled color={iconColor} /> : <ConversationIconOutline color={iconColor} />;
     case 'Inbox':
-      return focused ? <InboxIconFilled /> : <InboxIconOutline />;
+      return focused ? <InboxIconFilled color={iconColor} /> : <InboxIconOutline color={iconColor} />;
     case 'Settings':
-      return focused ? <SettingsIconFilled /> : <SettingsIconOutline />;
+      return focused ? <SettingsIconFilled color={iconColor} /> : <SettingsIconOutline color={iconColor} />;
   }
 };
 
@@ -161,7 +162,7 @@ export const BottomTabBar = ({ state, descriptors, navigation }: BottomTabBarPro
         ],
         android: [
           tailwind.style(
-            'flex flex-row absolute w-full bottom-0 pl-[72px] pr-[71px] py-[11px] bg-white',
+            'flex flex-row absolute w-full bottom-0 pl-[72px] pr-[71px] py-[11px] bg-white dark:bg-gray-950',
             `h-[${tabBarHeight}px]`,
           ),
         ],

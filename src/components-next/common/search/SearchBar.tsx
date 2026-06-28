@@ -59,7 +59,7 @@ export const SearchBar = (props: SearchBarProps) => {
             isLoading ? 'px-8.5' : value && onClear ? 'pl-8.5 pr-10' : 'pl-8.5 pr-4',
           ),
         ]}
-        placeholderTextColor={tailwind.color('text-gray-800')}
+        placeholderTextColor={tailwind.color('text-gray-800 dark:text-gray-200')}
         autoCapitalize="none"
         value={value}
         {...otherProps}

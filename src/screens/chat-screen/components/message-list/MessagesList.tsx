@@ -100,7 +100,7 @@ export const MessagesList = ({
   return (
     <Animated.View
       layout={LinearTransition.springify().damping(38).stiffness(240)}
-      style={[tailwind.style('flex-1 min-h-10'), animatedFlashlistStyle]}>
+      style={[tailwind.style('flex-1 min-h-10 bg-white dark:bg-gray-950'), animatedFlashlistStyle]}>
       <AnimatedFlashlist
         layout={LinearTransition.springify().damping(38).stiffness(240)}
         onLayout={() => {
