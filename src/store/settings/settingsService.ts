@@ -34,6 +34,19 @@ export class SettingsService {
     return response.data;
   }
 
+  static async fetchCapabilities(
+    installationUrl: string,
+  ): Promise<{ allowed_login_methods: string[] }> {
+    try {
+      const response = await axios.get<{ allowed_login_methods: string[] }>(
+        `${installationUrl}api/v1/auth/capabilities`,
+      );
+      return response.data;
+    } catch {
+      return { allowed_login_methods: ['email'] };
+    }
+  }
+
   static async saveDeviceDetails(payload: PushPayload): Promise<{ fcmToken: string }> {
     const response = await apiService.post<{ fcmToken: string }>(
       'notification_subscriptions',

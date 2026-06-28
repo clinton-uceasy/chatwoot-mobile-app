@@ -30,11 +30,13 @@ import {
   selectInstallationUrl,
   selectBaseUrl,
   selectLocale,
+  selectAllowedLoginMethods,
 } from '@/store/settings/settingsSelectors';
 import { selectIsLoggingIn } from '@/store/auth/authSelectors';
 import { setLocale } from '@/store/settings/settingsSlice';
 import { useRefsContext } from '@/context/RefsContext';
 import { SsoUtils } from '@/utils/ssoUtils';
+import SsoWebView from '@/components-next/sso/SsoWebView';
 
 type FormData = {
   email: string;
@@ -44,6 +46,7 @@ type FormData = {
 const LoginScreen = () => {
   const navigation = useNavigation();
   const [showPassword, setShowPassword] = useState(false);
+  const [showSsoWebView, setShowSsoWebView] = useState(false);
   const {
     control,
     handleSubmit,
@@ -69,6 +72,7 @@ const LoginScreen = () => {
   const installationUrl = useAppSelector(selectInstallationUrl);
   const baseUrl = useAppSelector(selectBaseUrl);
   const activeLocale = useAppSelector(selectLocale);
+  const allowedLoginMethods = useAppSelector(selectAllowedLoginMethods);
 
   useEffect(() => {
     languagesModalSheetRef.current?.dismiss({
@@ -104,9 +108,7 @@ const LoginScreen = () => {
     }
   };
 
-  // TODO: Change this condition based on EE check
-  // Show SSO login button only if installation URL contains app.chatwoot.com
-  const showSsoLogin = installationUrl.includes('app.chatwoot.com');
+  const showSsoLogin = allowedLoginMethods.includes('saml');
 
   const openResetPassword = () => {
     navigation.navigate('ResetPassword' as never);
@@ -120,23 +122,31 @@ const LoginScreen = () => {
     dispatch(setLocale(locale));
   };
 
-  const handleSsoLogin = async () => {
+  const handleSsoLogin = () => {
     if (!installationUrl) {
       return;
     }
-
-    try {
-      const result = await SsoUtils.loginWithSSO(installationUrl);
-
-      if (result.type === 'success' && result.url) {
-        const ssoParams = SsoUtils.parseCallbackUrl(result.url);
-        await SsoUtils.handleSsoCallback(ssoParams, dispatch);
-      }
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (error) {
-      // SSO login error handled silently
-    }
+    setShowSsoWebView(true);
   };
+
+  const handleSsoSuccess = async (params: { email?: string; sso_auth_token?: string; error?: string }) => {
+    setShowSsoWebView(false);
+    await SsoUtils.handleSsoCallback(params, dispatch);
+  };
+
+  const handleSsoCancel = () => {
+    setShowSsoWebView(false);
+  };
+
+  if (showSsoWebView) {
+    return (
+      <SsoWebView
+        url={`${installationUrl}app/login/sso?target=mobile`}
+        onSuccess={handleSsoSuccess}
+        onCancel={handleSsoCancel}
+      />
+    );
+  }
 
   return (
     <SafeAreaView edges={['top']} style={tailwind.style('flex-1 bg-white')}>
