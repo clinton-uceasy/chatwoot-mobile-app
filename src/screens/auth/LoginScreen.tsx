@@ -34,6 +34,7 @@ import {
 } from '@/store/settings/settingsSelectors';
 import { selectIsLoggingIn } from '@/store/auth/authSelectors';
 import { setLocale } from '@/store/settings/settingsSlice';
+import { settingsActions } from '@/store/settings/settingsActions';
 import { useRefsContext } from '@/context/RefsContext';
 import { SsoUtils } from '@/utils/ssoUtils';
 import SsoWebView from '@/components-next/sso/SsoWebView';
@@ -85,6 +86,8 @@ const LoginScreen = () => {
     dispatch(resetAuth());
     if (!installationUrl) {
       navigation.navigate('ConfigureURL' as never);
+    } else {
+      dispatch(settingsActions.fetchCapabilities({ installationUrl }));
     }
   }, [installationUrl, navigation, dispatch]);
 
