@@ -77,7 +77,7 @@ export const ConversationItemDetail = memo((props: ConversationDetailSubCellProp
 
   const hasLabels = labels.length > 0;
 
-  const hasSLA = !!slaPolicyId && shouldShowSLA;
+  const hasSLA = !!slaPolicyId && !!appliedSla && shouldShowSLA;
 
   if (!lastMessage) {
     return null;

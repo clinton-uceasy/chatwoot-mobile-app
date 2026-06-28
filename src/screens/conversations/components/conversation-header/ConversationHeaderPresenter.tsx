@@ -39,10 +39,10 @@ type RightSectionProps = {
 };
 
 const HeaderTitle = () => (
-  <Animated.View style={tailwind.style('flex-1')}>
+  <Animated.View style={tailwind.style('flex-[2]')}>
     <Text
       style={tailwind.style(
-        'text-[17px] font-inter-medium-24 tracking-[0.32px] leading-[17px] text-center text-gray-950 dark:text-gray-50',
+        'text-[17px] font-inter-medium-24 tracking-[0.32px] leading-[22px] text-center text-gray-950 dark:text-gray-50',
       )}>
       {i18n.t('CONVERSATION.HEADER.TITLE')}
     </Text>
